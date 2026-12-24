@@ -36,21 +36,30 @@ export default function PrayerLead() {
   };
 
   return (
-    <section className="prayerLeadWrap">
-      <h3>대표기도</h3>
-      <ul>
+    <section
+      data-restyled
+      className="prayerLeadWrap px-page-margin py-gutter-xl bg-surface-container-low border-b border-outline-variant flex flex-col items-center gap-gutter-md"
+    >
+      <h3 className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-secondary-container text-on-secondary-container rounded-xs font-label text-label-sm">
+        대표기도
+      </h3>
+
+      <ul className="w-full flex flex-col gap-gutter-sm">
         {list.slice(0, 3).map((item, idx) => (
-          <li key={idx} data-aos="fade-up">
-            <span>{formatDate(item.prayerDate)}</span>{" "}
-            {item.representative} 청년
+          <li
+            key={idx}
+            data-aos="fade-up"
+            className="bg-surface-container-lowest border border-outline-variant rounded-md px-gutter-lg py-gutter-md flex items-baseline gap-gutter-sm transition-colors duration-state-change ease-state-change hover:border-outline"
+          >
+            <span className="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0">
+              {formatDate(item.prayerDate)}
+            </span>
+            <span className="font-title text-title-md text-on-surface">
+              {item.representative} 청년
+            </span>
           </li>
         ))}
       </ul>
     </section>
   );
 }
-
-
-
-
-

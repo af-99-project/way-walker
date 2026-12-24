@@ -19,9 +19,24 @@ function Header() {
   }, []);
 
   return (
-    <header id="header" className={`${showBg ? "active" : ""}`}>
+    <header
+      id="header"
+      className={`fixed top-0 left-0 right-0 z-50 h-[59px] px-page-margin flex items-center justify-center transition-all duration-state-change ease-state-change ${
+        showBg
+          ? "opacity-100 bg-surface/80 backdrop-blur-xl shadow-sm"
+          : "opacity-0 pointer-events-none bg-transparent"
+      }`}
+    >
       <h1 className="logo">
-        <a href="#">청년여호수아</a>
+        <a href="#" aria-label="청년여호수아 홈">
+          <img
+            src="/img/logo.svg"
+            alt="청년여호수아"
+            width={128}
+            height={32}
+            className="block w-32 h-8"
+          />
+        </a>
       </h1>
     </header>
   );

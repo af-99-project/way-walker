@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { Sparkles } from "lucide-react";
 import { db } from "@/firbase";
 import { collection, getDocs } from "firebase/firestore";
+import Icon from "./common/Icon";
 
 type CleaningData = {
   thisMonth?: string;
@@ -35,27 +35,35 @@ export function CleaningSection() {
   const data = cleaningData ?? fallbackData;
 
   return (
-    <section className="py-20 px-4 bg-gradient-to-br from-slate-50 to-emerald-50">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <div className="bg-green-100 inline-flex items-center gap-2 bg-emerald-100 text-green-700 px-4 py-2 rounded-full text-sm font-medium mb-4">
-            <Sparkles className="w-4 h-4" />
-            청소 섬김
-          </div>
-          <h2 className="text-4xl md:text-5xl mb-4">정리 섬김 마을</h2>
-          <p className="text-xl text-gray-600">함께 섬기는 귀한 손길을 기억합니다</p>
-        </div>
+    <section
+      data-restyled
+      className="px-page-margin py-section bg-surface border-b border-outline-variant flex flex-col gap-gutter-xl"
+    >
+      <div className="flex flex-col items-center text-center gap-gutter-sm">
+        <span className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-primary-container text-on-primary-container rounded-xs font-label text-label-sm">
+          <Icon name="cleaning_services" className="text-label-sm" />
+          청소 섬김
+        </span>
+        <h2 className="font-headline text-headline-lg text-on-surface">정리 섬김 마을</h2>
+        <p className="font-body text-body-md text-on-surface-variant">
+          함께 섬기는 귀한 손길을 기억합니다
+        </p>
+      </div>
 
-        <div className="text-center grid md:grid-cols-2 gap-6">
-          <div className="bg-white rounded-3xl p-8 shadow-sm border border-emerald-100">
-            <h3 className="text-2xl font-semibold text-gray-900 mb-4">이번 달</h3>
-            <p className="text-gray-700 whitespace-pre-wrap">{data.thisMonth}</p>
-          </div>
-          <div className="bg-white rounded-3xl p-8 shadow-sm border border-emerald-100">
-            <h3 className="text-2xl font-semibold text-gray-900 mb-4">다음 달</h3>
-            <p className="text-gray-700 whitespace-pre-wrap">{data.nextMonth}</p>
-          </div>
-        </div>
+      <div className="flex flex-col gap-gutter-md">
+        <article className="w-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl flex flex-col items-center text-center gap-gutter-xs">
+          <h3 className="font-title text-title-lg text-on-surface">이번 달</h3>
+          <p className="font-body text-body-md text-on-surface-variant whitespace-pre-wrap">
+            {data.thisMonth}
+          </p>
+        </article>
+
+        <article className="w-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl flex flex-col items-center text-center gap-gutter-xs">
+          <h3 className="font-title text-title-lg text-on-surface">다음 달</h3>
+          <p className="font-body text-body-md text-on-surface-variant whitespace-pre-wrap">
+            {data.nextMonth}
+          </p>
+        </article>
       </div>
     </section>
   );

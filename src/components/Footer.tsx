@@ -1,4 +1,3 @@
-import { Church, Facebook, Instagram, Youtube, Mail } from "lucide-react";
 import React from "react";
 
 export function Footer() {
@@ -8,7 +7,7 @@ export function Footer() {
         <div className="footer-grid">
           
           <div>
-            <h2 className="footer-title">Way-Walker</h2>
+            <h2 className="footer-title">Now and forevermore</h2>
             <p className="footer-desc">
               교회 공동체를 위한 디지털 주보 & 예배 도우미 서비스.<br />
               작은 기록이 모여, 우리의 믿음의 발자취가 됩니다.
@@ -40,7 +39,7 @@ export function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>© <span id="year"></span> Way-Walker. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} 청년여호수아. All rights reserved.</p>
         </div>
       </div>
     </footer>
