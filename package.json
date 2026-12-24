@@ -68,7 +68,9 @@
       "scripts": {
             "dev": "vite",
             "build": "vite build",
+            "dev:local": "VITE_USE_EMULATOR=true vite",
             "emulators": "firebase emulators:start --only auth,firestore",
+            "seed": "node scripts/seed-emulator.mjs",
             "test:rules": "node scripts/test-rules.mjs"
       }
 }

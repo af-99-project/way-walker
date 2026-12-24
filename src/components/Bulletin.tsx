@@ -74,29 +74,35 @@ export default function Bulletin() {
     return unsub;
   }, []);
 
+  // 명단은 한 번만 읽습니다.
   useEffect(() => {
-    const fetchBase = async () => {
+    fetchVillages()
+      .then(setVillages)
+      .catch((error) => console.error("명단 불러오기 오류:", error));
+  }, []);
+
+  // 시간 창은 그 주일 문서에서 읽습니다.
+  // 자정을 넘겨 thisSunday 가 바뀌면 다시 읽어야 해서 의존성에 넣었습니다.
+  useEffect(() => {
+    const fetchWeek = async () => {
       try {
-        const [weekSnap, villageList] = await Promise.all([
-          getDoc(doc(db, "attendance", thisSunday)),
-          fetchVillages(),
-        ]);
-        if (weekSnap.exists()) {
-          const data = weekSnap.data();
-          if (data.openFrom && data.openUntil) {
-            setWindow({ from: data.openFrom.toDate(), until: data.openUntil.toDate() });
-          }
-        }
-        setVillages(villageList);
+        const weekSnap = await getDoc(doc(db, "attendance", thisSunday));
+        const data = weekSnap.exists() ? weekSnap.data() : null;
+        setWindow(
+          data?.openFrom && data?.openUntil
+            ? { from: data.openFrom.toDate(), until: data.openUntil.toDate() }
+            : null
+        );
       } catch (error) {
         console.error("주보 정보 불러오기 오류:", error);
+        setWindow(null);
       } finally {
         setLoading(false);
       }
     };
 
-    fetchBase();
-  }, []);
+    fetchWeek();
+  }, [thisSunday]);
 
   // 최근 주부터 과거로. 내 기록만 주당 1개씩 읽습니다.
   const sundays = Array.from({ length: weeks }, (_, i) => shiftWeek(getThisWeekSundayYMD(), -i));
