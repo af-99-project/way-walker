@@ -37,7 +37,6 @@ export default function Main() {
       <Header />
       <main className="main_conts">
         <TopVisual />
-        <Bulletin />
         <WorshipOrder elementRef={sectionRefs.worship} />
         <PrayerLead />
         <WeeklySchedule elementRef={sectionRefs.calendar} />
@@ -47,6 +46,7 @@ export default function Main() {
         <LeaderList />
         <VillageIntro elementRef={sectionRefs.team} />
         <OnlineGiving />
+        <Bulletin />
         <ContactSection />
       </main>
       <FixBtn />

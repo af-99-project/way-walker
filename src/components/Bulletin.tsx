@@ -5,7 +5,6 @@ import { getAuth, signInAnonymously, onAuthStateChanged } from "firebase/auth";
 import Icon from "./common/Icon";
 import {
   fetchVillages,
-  formatWindow,
   getPosition,
   getThisWeekSundayYMD,
   shiftWeek,
@@ -228,10 +227,12 @@ export default function Bulletin() {
     setMessage("");
   };
 
-  if (loading) return null;
-
   const nameOptions = villages.find((v) => v.villageName === pickedVillage)?.names ?? [];
   const gotThisWeek = collected.includes(thisSunday);
+
+  // 주보를 모을 수 있는 시간에만 섹션을 띄웁니다. 그 밖에는 아예 보이지 않습니다.
+  // 30초마다 now 가 갱신되므로 시간이 되면 자동으로 나타납니다.
+  if (loading || !isOpenNow) return null;
 
   // 최근 주부터 연속으로 몇 주 모았는지.
   // 이번 주는 아직 안 끝났으니, 안 받았어도 연속이 끊기지 않습니다.
@@ -331,19 +332,8 @@ export default function Bulletin() {
             </div>
           </div>
 
-          {/* 이번 주 주보 */}
-          {!isOpenNow && !gotThisWeek ? (
-            <div className="w-full max-w-680px flex flex-col items-center gap-gutter-xs text-center">
-              <p className="font-title text-title-md text-on-surface">
-                지금은 주보를 모을 수 없습니다
-              </p>
-              <p className="font-body text-body-md text-on-surface-variant">
-                {window_
-                  ? `주일 ${formatWindow(window_.from, window_.until)} 에만 열립니다`
-                  : "이번 주는 열리지 않습니다"}
-              </p>
-            </div>
-          ) : gotThisWeek ? (
+          {/* 이번 주 주보. 이 섹션은 열린 시간에만 렌더되므로 닫힘 분기가 없습니다. */}
+          {gotThisWeek ? (
             <p className="inline-flex items-center gap-gutter-xs font-title text-title-lg text-on-surface">
               <Icon name="check_circle" className="text-title-lg" />
               {formatSunday(thisSunday)} 주보를 모았어요
