@@ -217,12 +217,12 @@ const MemberAdmin = () => {
                             {index + 1}. {report.name}
                           </h4>
                           <div className="button-group">
-                            <button onClick={() => handleEdit(report)} className="secondary-button">
+                            <button onClick={() => handleEdit(report)} className="secondary-button btn-sm">
                               수정
                             </button>
                             <button
                               onClick={() => handleDelete(report.docId, report.name)}
-                              className="delete-button"
+                              className="delete-button btn-sm"
                             >
                               삭제
                             </button>

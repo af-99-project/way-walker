@@ -179,10 +179,10 @@ const AdAdmin = () => {
                   </p>
 
                   <div className="button-group">
-                    <button onClick={() => handleEdit(ad)} className="secondary-button">
+                    <button onClick={() => handleEdit(ad)} className="secondary-button btn-sm">
                       수정
                     </button>
-                    <button onClick={() => handleDelete(ad.docId)} className="delete-button">
+                    <button onClick={() => handleDelete(ad.docId)} className="delete-button btn-sm">
                       삭제
                     </button>
                   </div>

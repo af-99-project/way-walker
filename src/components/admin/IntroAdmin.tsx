@@ -44,10 +44,12 @@ const getThisWeekSundayYMD = () => {
 const MovableItem = ({
   item,
   index,
+  total,
   type,
   moveItemHandler,
   deleteItemHandler,
   onStandbyReplace,
+  standbyList,
 }) => {
   const ref = useRef(null);
 
@@ -96,37 +98,100 @@ const MovableItem = ({
       className={`ad-item ${isDragging ? "dragging" : ""}`}
       style={{ opacity: isDragging ? 0.4 : 1 }}
     >
-      {type === "SCHEDULE_ITEM" ? (
-        <>
-          <strong>{item.prayerDate}</strong> - {item.representative}
-        </>
-      ) : (
-        <>
-          {item.name}
-          <div className="button-group" style={{ marginTop: "0.5rem" }}>
+      <div className="item-body">
+        {type === "SCHEDULE_ITEM" ? (
+          <>
+            <strong>{item.prayerDate}</strong> - {item.representative}
+          </>
+        ) : (
+          item.name
+        )}
+      </div>
+
+      {/* 터치 기기는 HTML5 드래그가 동작하지 않으므로 버튼으로도 조작합니다 */}
+      <div className="item-controls">
+        <div className="move-group">
+          <button
+            type="button"
+            className="move-button"
+            aria-label="위로 이동"
+            disabled={index === 0}
+            onClick={() => moveItemHandler(index, index - 1)}
+          >
+            ↑
+          </button>
+          <button
+            type="button"
+            className="move-button"
+            aria-label="아래로 이동"
+            disabled={index === total - 1}
+            onClick={() => moveItemHandler(index, index + 1)}
+          >
+            ↓
+          </button>
+        </div>
+
+        {type === "SCHEDULE_ITEM" ? (
+          <>
+            {standbyList && standbyList.length > 0 && (
+              <select
+                className="replace-select"
+                aria-label="예비 담당자로 교체"
+                value=""
+                onChange={(e) => {
+                  const picked = e.target.value;
+                  e.target.value = "";
+                  if (picked && onStandbyReplace) onStandbyReplace(picked, item.docId);
+                }}
+              >
+                <option value="">예비에서 교체</option>
+                {standbyList.map((s) => (
+                  <option key={s.docId} value={s.docId}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
+            )}
             <button
+              type="button"
+              onClick={() => deleteItemHandler(item.docId)}
+              className="delete-button btn-sm"
+            >
+              삭제
+            </button>
+          </>
+        ) : (
+          <>
+            <button
+              type="button"
               onClick={() => deleteItemHandler(item.docId, "edit")}
-              className="secondary-button"
-              style={{ fontSize: "0.8rem", padding: "0.2rem 0.5rem" }}
+              className="secondary-button btn-sm"
             >
               수정
             </button>
             <button
+              type="button"
               onClick={() => deleteItemHandler(item.docId, "delete")}
-              className="delete-button"
-              style={{ fontSize: "0.8rem", padding: "0.2rem 0.5rem" }}
+              className="delete-button btn-sm"
             >
               삭제
             </button>
-          </div>
-        </>
-      )}
+          </>
+        )}
+      </div>
     </li>
   );
 };
 
 // DroppableList 컴포넌트: 드롭 가능한 목록 (일정 또는 예비 담당자)
-const DroppableList = ({ list, type, moveItemHandler, deleteItemHandler, onStandbyReplace }) => {
+const DroppableList = ({
+  list,
+  type,
+  moveItemHandler,
+  deleteItemHandler,
+  onStandbyReplace,
+  standbyList,
+}) => {
   const [{ isOver }, drop] = useDrop({
     accept: ["SCHEDULE_ITEM", "STANDBY_ITEM"],
     drop: () => {
@@ -152,7 +217,9 @@ const DroppableList = ({ list, type, moveItemHandler, deleteItemHandler, onStand
             key={item.docId}
             item={item}
             index={index}
+            total={list.length}
             type={type}
+            standbyList={standbyList}
             moveItemHandler={moveItemHandler}
             deleteItemHandler={deleteItemHandler}
             onStandbyReplace={type === "SCHEDULE_ITEM" ? onStandbyReplace : undefined}
@@ -497,7 +564,9 @@ const RepresentativeAdminPanel = () => {
               </button>
             </div>
 
-            <div className="right-section" style={{ flex: 1 }}>
+          </div>
+
+          <div className="right-section">
               <div className="form-section" ref={standbyInputRef}>
                 <h3 className="form-title">예비 담당자 관리</h3>
                 <input
@@ -523,35 +592,56 @@ const RepresentativeAdminPanel = () => {
                   )}
                 </div>
               </div>
-            </div>
+          </div>
+        </div>
 
-            <div className="list-section dropList" style={{ display: "flex", gap: "2rem" }}>
-              <div style={{ flex: 1 }}>
+        <div className="list-section dropList">
+          <div>
                 <h3 className="list-title">대표기도 일정 목록</h3>
+                <p className="drop-help">
+                  카드를 끌어 순서를 바꾸거나 목록 사이로 옮길 수 있습니다. 삭제하려면 휴지통에
+                  놓으세요.
+                </p>
 
                 <DndProvider backend={HTML5Backend}>
                   <div className="listWrap">
-                    <DroppableList
-                      list={scheduleList}
-                      type="SCHEDULE_ITEM"
-                      moveItemHandler={moveScheduleHandler}
-                      deleteItemHandler={handleScheduleDelete}
-                      onStandbyReplace={handleStandbyReplace}
-                    />
-                    <DroppableList
-                      list={standbyList}
-                      type="STANDBY_ITEM"
-                      moveItemHandler={moveStandbyHandler}
-                      deleteItemHandler={handleStandbyAction}
-                    />
-                    <Trash
-                      onScheduleDrop={handleScheduleDelete}
-                      onStandbyDrop={(docId) => handleStandbyAction(docId, "delete")}
-                    />
+                    <div className="dropColumn">
+                      <h4 className="dropColumn-title">
+                        확정 일정
+                        <span className="dropColumn-count">{scheduleList.length}</span>
+                      </h4>
+                      <DroppableList
+                        list={scheduleList}
+                        type="SCHEDULE_ITEM"
+                        moveItemHandler={moveScheduleHandler}
+                        deleteItemHandler={handleScheduleDelete}
+                        onStandbyReplace={handleStandbyReplace}
+                        standbyList={standbyList}
+                      />
+                    </div>
+
+                    <div className="dropColumn">
+                      <h4 className="dropColumn-title">
+                        예비 담당자
+                        <span className="dropColumn-count">{standbyList.length}</span>
+                      </h4>
+                      <DroppableList
+                        list={standbyList}
+                        type="STANDBY_ITEM"
+                        moveItemHandler={moveStandbyHandler}
+                        deleteItemHandler={handleStandbyAction}
+                      />
+                    </div>
+
+                    <div className="dropColumn dropColumn--trash">
+                      <h4 className="dropColumn-title">삭제</h4>
+                      <Trash
+                        onScheduleDrop={handleScheduleDelete}
+                        onStandbyDrop={(docId) => handleStandbyAction(docId, "delete")}
+                      />
+                    </div>
                   </div>
                 </DndProvider>
-              </div>
-            </div>
           </div>
         </div>
       </div>

@@ -21,7 +21,7 @@ function Header() {
   return (
     <header
       id="header"
-      className={`fixed top-0 left-0 right-0 z-50 h-[59px] px-page-margin flex items-center justify-center transition-all duration-state-change ease-state-change ${
+      className={`fixed top-0 left-0 right-0 z-50 pt-[env(safe-area-inset-top)] h-[calc(59px+env(safe-area-inset-top))] px-page-margin flex items-center justify-center transition-all duration-state-change ease-state-change ${
         showBg
           ? "opacity-100 bg-surface/80 backdrop-blur-xl shadow-sm"
           : "opacity-0 pointer-events-none bg-transparent"

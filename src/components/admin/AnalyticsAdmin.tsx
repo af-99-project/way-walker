@@ -163,10 +163,10 @@ const AnalyticsAdmin = () => {
               <li key={event.id}>
                 📅 {event.date}: {event.text}
                 <div className="button-group">
-                  <button onClick={() => handleEditEvent(event)} className="secondary-button">
+                  <button onClick={() => handleEditEvent(event)} className="secondary-button btn-sm">
                     수정
                   </button>
-                  <button onClick={() => handleDeleteEvent(event.id)} className="delete-button">
+                  <button onClick={() => handleDeleteEvent(event.id)} className="delete-button btn-sm">
                     삭제
                   </button>
                 </div>

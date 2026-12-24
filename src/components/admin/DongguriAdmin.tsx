@@ -193,12 +193,12 @@ const DongguriAdmin = () => {
                   <p className="chief-glow">촌장: {village.chief}</p>
                   <p>마을원: {village.members}</p>
                   <div className="button-group">
-                    <button onClick={() => handleEdit(village)} className="secondary-button">
+                    <button onClick={() => handleEdit(village)} className="secondary-button btn-sm">
                       수정
                     </button>
                     <button
                       onClick={() => handleDelete(village.id, village.villageName)}
-                      className="delete-button"
+                      className="delete-button btn-sm"
                     >
                       삭제
                     </button>
