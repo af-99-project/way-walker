@@ -1,63 +1,52 @@
-import { Heart, Send } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import React, { useState } from "react";
+import React from "react";
 import { usePrayerTopics } from "@/hook/usePrayerTopics";
+import Icon from "./common/Icon";
 
 export function PrayerRequest() {
   const { data: prayerTopics } = usePrayerTopics();
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    prayer: "",
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Handle form submission
-    alert("기도 제목이 전달되었습니다. 함께 기도하겠습니다.");
-    setFormData({ name: "", email: "", prayer: "" });
-  };
 
   return (
-    <section className="py-20 px-4 bg-gray-50">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 bg-red-100 text-red-600 px-4 py-2 rounded-full text-sm font-medium mb-4">
-            <Heart className="w-4 h-4" />
-            기도요청
-          </div>
-          <h2 className="text-4xl md:text-5xl mb-4">{prayerTopics?.title ?? "함께 기도합니다"}</h2>
-          <p className="text-xl text-gray-600">
-            {prayerTopics?.description ?? "여러분의 기도 제목을 나누어 주세요"}
-          </p>
+    <section
+      data-restyled
+      className="px-page-margin py-section bg-surface-container-low border-b border-outline-variant flex flex-col items-center text-center gap-gutter-xl"
+    >
+      <div className="flex flex-col items-center gap-gutter-sm">
+        <span className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-tertiary-container text-on-tertiary-container rounded-xs font-label text-label-sm">
+          <Icon name="favorite" className="text-label-sm" />
+          기도요청
+        </span>
+        <h2 className="font-headline text-headline-lg text-on-surface">
+          {prayerTopics?.title ?? "함께 기도합니다"}
+        </h2>
+        <p className="font-body text-body-md text-on-surface-variant">
+          {prayerTopics?.description ?? "여러분의 기도 제목을 나누어 주세요"}
+        </p>
+      </div>
+
+      <div className="w-full flex flex-col gap-gutter-md">
+        <div className="w-full overflow-hidden rounded-md border border-outline-variant">
+          <ImageWithFallback
+            src="https://images.unsplash.com/photo-1520187044487-b2efb58f0cba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcmF5ZXIlMjBoYW5kc3xlbnwxfHx8fDE3Njg3MjU0NTJ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+            alt="기도하는 손"
+            className="w-full h-56 object-cover"
+          />
         </div>
 
-        <div className="grid gap-12 items-center">
-          {/* Image */}
-          <div className="relative rounded-3xl overflow-hidden shadow-2xl">
-            <ImageWithFallback
-              src="https://images.unsplash.com/photo-1520187044487-b2efb58f0cba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcmF5ZXIlMjBoYW5kc3xlbnwxfHx8fDE3Njg3MjU0NTJ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
-              alt="Prayer hands"
-              className="w-full aspect-[4/3] object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-8 ">
-              {(prayerTopics?.blessingTitle || prayerTopics?.blessingContent) && (
-                <div className="w-full mt-6 rounded-2xl border border-gray-200 bg-gray-50 p-2">
-                  {prayerTopics?.blessingTitle && (
-                    <p className="text-sm font-semibold text-gray-800 mb-2">
-                      {prayerTopics.blessingTitle}
-                    </p>
-                  )}
-                  {prayerTopics?.blessingContent && (
-                    <p className="text-sm text-gray-600 whitespace-pre-wrap">
-                      {prayerTopics.blessingContent}
-                    </p>
-                  )}
-                </div>
-              )}
-            </div>
+        {(prayerTopics?.blessingTitle || prayerTopics?.blessingContent) && (
+          <div className="w-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs text-left">
+            {prayerTopics?.blessingTitle && (
+              <p className="font-title text-title-md text-on-surface">
+                {prayerTopics.blessingTitle}
+              </p>
+            )}
+            {prayerTopics?.blessingContent && (
+              <p className="font-body text-body-md text-on-surface-variant whitespace-pre-wrap">
+                {prayerTopics.blessingContent}
+              </p>
+            )}
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

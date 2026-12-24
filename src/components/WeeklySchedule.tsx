@@ -3,6 +3,7 @@ import Calendar from "react-calendar";
 import { db, collection, getDocs } from "../firbase";
 import moment from "moment";
 import "react-calendar/dist/Calendar.css";
+import Icon from "./common/Icon";
 
 type Props = {
   elementRef?: React.RefObject<HTMLElement>;
@@ -35,15 +36,22 @@ export function WeeklySchedule({ elementRef }: Props) {
   );
 
   return (
-    <section ref={elementRef} className="py-20 px-4 bg-white">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center">
-          <div className="inline-flex items-center gap-2 bg-indigo-100 text-indigo-600 px-4 py-2 rounded-full text-sm font-medium mb-4">
+    <section
+      ref={elementRef}
+      data-restyled
+      className="px-page-margin py-section bg-surface border-b border-outline-variant flex flex-col items-center gap-gutter-xl"
+    >
+      <div className="w-full">
+        <div className="flex flex-col items-center text-center gap-gutter-sm">
+          <span className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-primary-container text-on-primary-container rounded-xs font-label text-label-sm">
+            <Icon name="calendar_today" className="text-label-sm" />
             일정
-          </div>
-          <h2 className="text-4xl md:text-5xl mb-4">교회 일정</h2>
-          <p className="text-xl text-gray-600">함께 모여 하나님을 예배하고 교제하는 시간</p>
-          <div className="calendarWrap">
+          </span>
+          <h2 className="font-headline text-headline-lg text-on-surface">교회 일정</h2>
+          <p className="font-body text-body-md text-on-surface-variant text-pretty">
+            함께 모여 하나님을 예배하고 교제하는 시간
+          </p>
+          <div className="calendarWrap w-full mt-gutter-xl flex flex-col gap-gutter-md">
             <Calendar
               locale="ko-KR"
               calendarType="gregory"
@@ -66,24 +74,26 @@ export function WeeklySchedule({ elementRef }: Props) {
               }}
               formatDay={(locale, date) => moment(date).format("D")} // 일 제거 숫자만 보이게
             />
-            <div className="scheduleData relative my-5 p-4 bg-white rounded-[20px] shadow-[0_4px_8px_rgba(0,0,0,0.05)] text-center before:content-[''] before:absolute before:top-[-20px] before:left-[25%] before:w-[2px] before:h-[20px] before:bg-[#dbdee4] after:content-[''] after:absolute after:top-[-20px] after:right-[25%] after:w-[2px] after:h-[20px] after:bg-[#dbdee4]">
-              <h3 className="text-[20px] font-semibold mb-3">
+            <div className="scheduleData bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col items-center text-center gap-gutter-xs">
+              <h3 className="font-title text-title-md text-on-surface tabular-nums">
                 {moment(value).format("YYYY년 MM월 DD일")}
               </h3>
 
               {selectedDateEvents.length > 0 ? (
-                <ul className="list-none p-0 m-0">
+                <ul className="w-full list-none p-0 m-0 flex flex-col gap-gutter-xs">
                   {selectedDateEvents.map((event) => (
                     <li
                       key={event.id}
-                      className="p-3 mb-2 border border-[#e5e7eb] rounded-lg bg-[#f9fafb] transition-colors duration-200 hover:bg-[#f3f4f6]"
+                      className="font-body text-body-md text-on-surface px-gutter-md py-gutter-sm border border-outline-variant rounded-sm bg-surface-container-low transition-colors duration-state-change ease-state-change hover:bg-surface-container"
                     >
                       {event.text}
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="text-[#6b5a44] italic noSchedule">일정이 없습니다. 주일 예배에서 만나요~!</p>
+                <p className="font-body text-body-md text-on-surface-variant">
+                  일정이 없습니다. 주일 예배에서 만나요~!
+                </p>
               )}
             </div>
           </div>

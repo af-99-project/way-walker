@@ -1,8 +1,8 @@
-import { Users } from 'lucide-react';
 import React, {useEffect, useState} from 'react';
 import { db } from "../firbase";
 import { collection, getDocs, orderBy, query } from "firebase/firestore";
 import AOS from "aos";
+import Icon from "./common/Icon";
 
 type Props = {
   elementRef?: React.RefObject<HTMLElement>;
@@ -37,13 +37,6 @@ const villages = [
 ];
 
 export function VillageIntro({ elementRef }: Props) {
-  const colorMap = {
-    blue: 'bg-blue-100 text-blue-700',
-    purple: 'bg-purple-100 text-purple-700',
-    green: 'bg-green-100 text-green-700',
-    orange: 'bg-orange-100 text-orange-700',
-    pink: 'bg-pink-100 text-pink-700',
-  };
   const [teamInfoData, setTeamInfoData] = useState([]);
 
   useEffect(() => {
@@ -67,42 +60,42 @@ export function VillageIntro({ elementRef }: Props) {
     AOS.init();
   }, []);
   return (
-    <section ref={elementRef} className="py-20 px-4 bg-gradient-to-br from-orange-50 to-amber-50">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 bg-amber-100 text-amber-700 px-4 py-2 rounded-full text-sm font-medium mb-4">
-            <Users className="w-4 h-4" />
-            마을
-          </div>
-          <h2 className="text-4xl md:text-5xl mb-4">마을을 소개합니다</h2>
-          <p className="text-xl text-gray-600">함께 믿음으로 세워가는 우리의 공동체</p>
-        </div>
+    <section
+      ref={elementRef}
+      data-restyled
+      className="px-page-margin py-section bg-surface-container-low border-b border-outline-variant flex flex-col gap-gutter-xl"
+    >
+      <div className="flex flex-col items-center text-center gap-gutter-sm">
+        <span className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-primary-container text-on-primary-container rounded-xs font-label text-label-sm">
+          <Icon name="groups" className="text-label-sm" />
+          마을
+        </span>
+        <h2 className="font-headline text-headline-lg text-on-surface">마을을 소개합니다</h2>
+        <p className="font-body text-body-md text-on-surface-variant">
+          함께 믿음으로 세워가는 우리의 공동체
+        </p>
+      </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {teamInfoData.map((village, index) => (
-            <div 
-              key={index}
-              className="group bg-white rounded-3xl p-6 shadow-sm hover:shadow-xl transition-all cursor-pointer border border-gray-100 hover:border-amber-200"
-               data-aos="fade-up"
-            >
-              <div className="mb-4">
-                <span className={`px-4 py-2 rounded-full text-sm font-semibold ${colorMap[villages[index].color]}`}>
-                  {village.villageName}
-                </span>
-              </div>
-              
-              <p className="text-gray-700 leading-relaxed word-break">
-                    <span className="text-blue-600 font-semibold word-break">
-                    {village.chief}
-                    { ', '}
-                    </span>
-                    <span>
-                      {village.members}
-                    </span>
-              </p>
-            </div>
-          ))}
-        </div>
+      <div className="flex flex-col gap-gutter-md">
+        {teamInfoData.map((village, index) => (
+          <article
+            key={index}
+            data-aos="fade-up"
+            className="w-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change hover:border-outline"
+          >
+            <span className="self-start inline-flex items-center px-gutter-sm py-gutter-xs bg-secondary-container text-on-secondary-container rounded-xs font-label text-label-sm">
+              {village.villageName}
+            </span>
+
+            <p className="font-body text-body-md text-on-surface-variant leading-relaxed word-break">
+              <span className="font-title text-title-md text-on-surface word-break">
+                {village.chief}
+                {", "}
+              </span>
+              <span>{village.members}</span>
+            </p>
+          </article>
+        ))}
       </div>
     </section>
   );

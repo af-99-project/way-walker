@@ -1,0 +1,429 @@
+/* 손으로 작성한 커스텀 스타일.
+   Tailwind 유틸리티보다 뒤(레이어 밖)에 위치하므로 유틸리티를 덮어씁니다. */
+
+.pl-50px {
+  padding-left: 50px;
+}
+
+/* 개편 전 섹션의 기본 패딩. 레이어 밖이라 Tailwind 유틸리티를 이기므로,
+   개편이 끝난 섹션은 data-restyled 를 달아 이 규칙에서 빠집니다.
+   전 섹션 개편이 끝나면 이 규칙째로 삭제하세요. */
+.main_conts > section:not([data-restyled]) {padding:40px 16px;}
+
+/* Material Symbols 기본 정렬. 아이콘 폰트 특성상 Tailwind로 대체 불가 */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  font-variation-settings: "FILL" 0, "wght" 400;
+}
+/* // bottomNavbar */
+
+/* fixBtn */
+.fixBtn {
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s;
+  position: fixed;
+  bottom: 70px;
+  right: 10px;
+  z-index: 2000;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.fixBtn.active {
+  opacity: 1;
+  visibility: visible;
+}
+.fixBtn a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font: 0/0 a;
+  box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.15);
+}
+.fixBtn a.youtube {
+  display: block;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' fill='none'%3e%3cpath fill='red' d='M25 50c13.807 0 25-11.193 25-25S38.807 0 25 0 0 11.193 0 25s11.193 25 25 25Z'/%3e%3cpath fill='%23fff' d='M18 15v20l20-10-20-10Z'/%3e%3c/svg%3e");
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+.fixBtn a.band {
+  margin-top: 5px;
+  display: block;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' fill='none'%3e%3ccircle cx='25' cy='25' r='25' fill='%2328C03C'/%3e%3cpath stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' d='M19.8 27.6v-13a2.6 2.6 0 1 0-5.2 0v13'/%3e%3cpath stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' d='M19.8 18.591a10.401 10.401 0 1 1-5.2 9.009'/%3e%3cpath stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' d='M19.8 21.786a7.8 7.8 0 1 1-2.6 5.814v-13'/%3e%3cpath stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' d='M25 32.8a5.2 5.2 0 1 0 0-10.4 5.2 5.2 0 0 0 0 10.4Z'/%3e%3c/svg%3e");
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+.fixBtn .top {
+  margin-top: 5px;
+  display: block;
+  background: #fff;
+  border-radius: 50%;
+  border: 1px solid hsla(223, 8%, 50%, 0.2);
+  box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='18' height='20' fill='none'%3e%3cpath stroke='%23525661' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.08' d='M1.5 8.57 9 1.43m0 0 7.5 7.142M9 1.43v17.14'/%3e%3c/svg%3e");
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: 15px 17px;
+  width: 40px;
+  height: 40px;
+  font: 0/0 a;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(4px);
+  }
+  50% {
+    transform: translateY(0);
+  }
+}
+
+.worshipItemWrapper {padding-left:20px;}
+.worshipItemWrapper .line {left:-1px;}
+.worshipItemWrapper .dot {left:-26.5px;}
+
+/* 광고 */
+.notice-container {
+  padding: 30px;
+  margin: 20px;
+  background-color: #f2ece1;
+  border-radius: 20px;
+  font-family: var(--font-body);
+  color: #6e5d47;
+}
+
+/* 기도제목 나눔 */
+.prayerShareWrap {
+  margin-top: 46px;
+  padding: 0 20px;
+}
+.prayerShareWrap h3 {
+  color: #6e5d47;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 24px;
+  text-align: center;
+}
+.prayerShareWrap .main_prayer {
+  margin-top: 26px;
+  padding: 15px;
+  border: 1px solid #e2dacd;
+  border-radius: 12px;
+  text-align: center;
+}
+.prayerShareWrap .main_prayer h4 {
+  color: #6e5d47;
+  font-size: 20px;
+  line-height: 20px;
+  font-weight: 600;
+}
+.prayerShareWrap .main_prayer p {
+  margin-top: 8px;
+  color: #222;
+  font-size: 15px;
+  font-weight: 600;
+  word-break: keep-all;
+}
+.prayerShareWrap dl {
+  display: flex;
+  gap: 0 12px;
+  margin-top: 14px;
+}
+.prayerShareWrap dl dt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e2dacd;
+  border-radius: 8px;
+  background: #f2ece1;
+  color: #6e5d47;
+  font-size: 15px;
+  text-align: center;
+  width: 25%;
+  font-weight: 700;
+}
+.prayerShareWrap dl dd {
+  border: 1px solid #e2dacd;
+  border-radius: 8px;
+  padding: 15px;
+  text-align: center;
+  width: calc(75% - 12px);
+}
+.prayerShareWrap dl dd .person {
+  color: #6e5d47;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 24px;
+}
+.prayerShareWrap dl dd p {
+  color: #222;
+  line-height: 24px;
+  font-weight: 600;
+  margin-top: 2px;
+  font-size: 14px;
+  word-break: keep-all;
+}
+
+.word-break {word-break: keep-all;}
+
+.h-fit {height:fit-content;}
+
+.max-w-680px {max-width:680px; margin:0 auto;}
+
+/* ─────────────────────────────────────────────────────────────
+   react-calendar 오버라이드.
+   라이브러리가 직접 그리는 DOM이라 JSX에 className 을 붙일 수 없어
+   CSS로만 가능합니다. 값은 theme.css 토큰을 참조합니다.
+   ───────────────────────────────────────────────────────────── */
+.react-calendar {
+  width: 100% !important;
+  border: 0 !important;
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant) !important;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-gutter-lg);
+  font-family: var(--font-body);
+  text-align: center;
+}
+
+.react-calendar__navigation button {
+  font-family: var(--font-title);
+  color: var(--color-on-surface);
+}
+
+.react-calendar__month-view__weekdays__weekday abbr {
+  text-decoration: none;
+  font-family: var(--font-label);
+  color: var(--color-on-surface-variant);
+}
+
+.react-calendar__tile {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  border-radius: var(--radius-sm);
+}
+
+.react-calendar .react-calendar__tile.calendar-saturday > abbr {
+  color: var(--color-primary) !important;
+}
+
+.react-calendar .react-calendar__tile.calendar-sunday > abbr {
+  color: var(--color-error) !important;
+}
+
+/* 일정 있는 날 */
+.react-calendar .calendar-has-event abbr {
+  color: var(--color-on-surface);
+  font-weight: 700;
+}
+
+/* 일정 없는 날: 흐린 텍스트 */
+.react-calendar .calendar-no-event abbr {
+  color: var(--color-on-surface-variant);
+  opacity: 0.6;
+}
+
+/* 선택된 날 */
+.react-calendar .react-calendar__tile--active {
+  background: var(--color-primary) !important;
+}
+
+.react-calendar .react-calendar__tile--active abbr,
+.react-calendar__tile--active.calendar-saturday > abbr,
+.react-calendar__tile--active.calendar-sunday > abbr {
+  color: var(--color-on-primary) !important;
+  opacity: 1 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Footer. JSX(Footer.tsx)는 그대로 두고 클래스 스타일만 토큰으로 교체했습니다.
+   ───────────────────────────────────────────────────────────── */
+.footer {
+  background: var(--color-inverse-surface);
+  color: var(--color-inverse-on-surface);
+  padding: var(--spacing-section) var(--spacing-page-margin);
+  /* 고정 하단 네비(약 60px)에 가리지 않도록 아래 여백을 더 줍니다 */
+  padding-bottom: calc(var(--spacing-section) + 60px + env(safe-area-inset-bottom));
+}
+
+.footer-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gutter-xl);
+  margin-bottom: var(--spacing-gutter-xl);
+}
+
+.footer-title {
+  font-family: var(--font-headline);
+  font-size: var(--text-title-lg);
+  line-height: var(--text-title-lg--line-height);
+  font-weight: var(--text-title-lg--font-weight);
+  margin-bottom: var(--spacing-gutter-sm);
+}
+
+.footer-desc {
+  font-family: var(--font-body);
+  font-size: var(--text-body-md);
+  line-height: var(--text-body-md--line-height);
+  color: color-mix(in oklab, var(--color-inverse-on-surface) 80%, transparent);
+}
+
+.footer-subtitle {
+  font-family: var(--font-label);
+  font-size: var(--text-label-lg);
+  font-weight: var(--text-label-lg--font-weight);
+  margin-bottom: var(--spacing-gutter-md);
+  color: color-mix(in oklab, var(--color-inverse-on-surface) 90%, transparent);
+}
+
+.footer-makers li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-gutter-sm);
+  margin-bottom: var(--spacing-gutter-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-body-md);
+}
+
+.maker-name {
+  color: var(--color-inverse-on-surface);
+}
+
+.maker-mail {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-sm);
+  color: color-mix(in oklab, var(--color-inverse-on-surface) 70%, transparent);
+}
+
+.footer-bottom {
+  border-top: 1px solid color-mix(in oklab, var(--color-outline) 40%, transparent);
+  padding-top: var(--spacing-gutter-lg);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-sm);
+  color: color-mix(in oklab, var(--color-inverse-on-surface) 60%, transparent);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   히어로 스크롤 유도. 아래로 흐르는 선 + 살짝 내려앉는 화살표.
+   ───────────────────────────────────────────────────────────── */
+.scroll-cue-track {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 32px;
+  overflow: hidden;
+  background: color-mix(in oklab, currentColor 25%, transparent);
+}
+
+.scroll-cue-dot {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  display: block;
+  width: 1px;
+  height: 12px;
+  background: currentColor;
+  animation: scroll-cue-dot 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes scroll-cue-dot {
+  0% {
+    transform: translateY(-12px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(32px);
+    opacity: 0;
+  }
+}
+
+.scroll-cue-arrow {
+  animation: scroll-cue-bob 1.8s ease-in-out infinite;
+}
+
+@keyframes scroll-cue-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue-dot,
+  .scroll-cue-arrow {
+    animation: none;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   눈 내리는 효과 (Snowfall.tsx).
+   바깥 .snow-flake 가 낙하, 안쪽 i 가 좌우 흔들림을 맡습니다.
+   ───────────────────────────────────────────────────────────── */
+.snowfall {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.snow-flake {
+  position: absolute;
+  top: -8%;
+  will-change: transform;
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes snow-fall {
+  to {
+    transform: translate3d(0, 120dvh, 0);
+  }
+}
+
+.snow-flake > i {
+  display: block;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.55);
+  will-change: transform;
+  animation-name: snow-sway;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+@keyframes snow-sway {
+  from {
+    transform: translate3d(calc(var(--snow-drift, 10px) * -1), 0, 0);
+  }
+  to {
+    transform: translate3d(var(--snow-drift, 10px), 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall {
+    display: none;
+  }
+}

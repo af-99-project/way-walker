@@ -93,12 +93,12 @@ export default function NaverMap({ className }: Props) {
      <div className={className}>
       <div ref={mapRef} className="absolute w-full h-full" />
       {!loaded && !loadError && (
-        <div className="absolute inset-0 flex items-center justify-center bg-gray-100 text-gray-500">
+        <div className="absolute inset-0 flex items-center justify-center bg-surface-container-low font-body text-body-md text-on-surface-variant">
           지도를 불러오는 중...
         </div>
       )}
       {loadError && (
-        <div className="absolute inset-0 flex items-center justify-center bg-gray-100 text-gray-500">
+        <div className="absolute inset-0 flex items-center justify-center bg-surface-container-low font-body text-body-md text-on-surface-variant">
           {loadError}
         </div>
       )}
