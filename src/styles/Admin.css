@@ -814,6 +814,28 @@ body {
   background-color: #ffffff;
 }
 
+/* iOS Safari 는 input[type="date"] 를 내부 flex 컨트롤로 그리면서
+   지정한 width 보다 고유 너비를 우선해, 좁은 화면에서 카드 밖으로 삐져나옵니다.
+   기본 모양을 끄고 고유 너비 하한을 없애 컨테이너 안에 가둡니다. */
+input[type="date"].input-field {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+input[type="date"].input-field::-webkit-date-and-time-value {
+  text-align: left;
+  min-width: 0;
+  margin: 0;
+}
+
+input[type="date"].input-field::-webkit-calendar-picker-indicator {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
 /* 버튼 스타일 */
 .button-group {
   display: flex;
