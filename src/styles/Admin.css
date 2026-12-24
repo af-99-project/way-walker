@@ -1661,3 +1661,266 @@ input[type="date"].input-field::-webkit-calendar-picker-indicator {
     font-size: 0.75rem;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   출석 체크 (AttendanceAdmin)
+   ═══════════════════════════════════════════════════════════════ */
+
+.admin-container-wrap .attendance-week {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* .input-field 의 margin-bottom 이 가운데 정렬을 깨뜨려서 지웁니다. */
+.admin-container-wrap .attendance-week .input-field {
+  margin-bottom: 0;
+  flex: 1 1 auto;
+}
+
+.admin-container-wrap .attendance-week .secondary-button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.admin-container-wrap .attendance-summary {
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+  color: #4e5968;
+}
+
+.admin-container-wrap .attendance-saved {
+  color: #8b95a1;
+}
+
+.admin-container-wrap .attendance-village + .attendance-village {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #f2f4f6;
+}
+
+.admin-container-wrap .attendance-village-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.admin-container-wrap .attendance-village-head .village-title {
+  margin: 0;
+}
+
+/* 좁은 화면에서 "전체 선택" 이 두 줄로 쪼개지던 것을 막습니다. */
+.admin-container-wrap .attendance-village-head .secondary-button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+
+.admin-container-wrap .attendance-count {
+  color: #8b95a1;
+  font-weight: 500;
+}
+
+.admin-container-wrap .attendance-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.admin-container-wrap .attendance-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  background-color: #f9fafb;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+.admin-container-wrap .attendance-chip.checked {
+  border-color: #3182f6;
+  background-color: #eaf2fe;
+  color: #1b64da;
+  font-weight: 600;
+}
+
+.admin-container-wrap .attendance-chip input {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  accent-color: #3182f6;
+}
+
+@media (max-width: 768px) {
+  .admin-container-wrap .attendance-week {
+    flex-wrap: wrap;
+  }
+
+  .admin-container-wrap .attendance-week .input-field {
+    order: -1;
+    flex: 1 0 100%;
+  }
+
+  .admin-container-wrap .attendance-week .secondary-button {
+    flex: 1 1 0;
+  }
+}
+
+/* ── 출석: 대리 체크 행 (칩 + 기기 해제) ── */
+
+.admin-container-wrap .attendance-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.admin-container-wrap button.attendance-chip {
+  font: inherit;
+  color: inherit;
+}
+
+.admin-container-wrap button.attendance-chip:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.admin-container-wrap .attendance-release {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #8b95a1;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.admin-container-wrap .attendance-release:hover {
+  color: #ba1a1a;
+  border-color: #f0c2c2;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   출석 통계 (AttendanceStatsAdmin)
+   ═══════════════════════════════════════════════════════════════ */
+
+.admin-container-wrap .stats-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  height: 200px;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.admin-container-wrap .stats-bar-col {
+  flex: 1 0 32px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+.admin-container-wrap .stats-bar {
+  width: 100%;
+  min-height: 2px;
+  background-color: #3182f6;
+  border-radius: 6px 6px 0 0;
+}
+
+.admin-container-wrap .stats-bar-value,
+.admin-container-wrap .stats-bar-label {
+  font-size: 0.75rem;
+  color: #8b95a1;
+  white-space: nowrap;
+}
+
+.admin-container-wrap .stats-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.admin-container-wrap .stats-row-name {
+  flex: 0 0 auto;
+  max-width: 40%;
+  font-weight: 600;
+  color: #111827;
+}
+
+.admin-container-wrap .stats-row-track {
+  flex: 1 1 auto;
+  height: 10px;
+  border-radius: 999px;
+  background-color: #f2f4f6;
+  overflow: hidden;
+}
+
+.admin-container-wrap .stats-row-fill {
+  display: block;
+  height: 100%;
+  background-color: #3182f6;
+  border-radius: 999px;
+}
+
+.admin-container-wrap .stats-row-value {
+  flex: 0 0 auto;
+  font-size: 0.875rem;
+  color: #4e5968;
+  white-space: nowrap;
+}
+
+/* 표는 좁은 화면에서 표 자체만 가로 스크롤합니다. */
+.admin-container-wrap .stats-table-wrap {
+  overflow-x: auto;
+}
+
+.admin-container-wrap .stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.admin-container-wrap .stats-table th,
+.admin-container-wrap .stats-table td {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid #f2f4f6;
+}
+
+.admin-container-wrap .stats-table th {
+  color: #8b95a1;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .admin-container-wrap .stats-row {
+    flex-wrap: wrap;
+  }
+
+  .admin-container-wrap .stats-row-name {
+    max-width: none;
+    flex: 1 0 100%;
+  }
+}
+
+/* 기간 선택 버튼이 좁은 화면에서 "최근 8 / 주" 로 쪼개지던 것을 막습니다. */
+.admin-container-wrap .stats-table th,
+.admin-container-wrap .form-section .button-group button {
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  /* 좁은 화면에서는 마을 열을 접습니다. 출석·출석률이 먼저 보여야 합니다. */
+  .admin-container-wrap .stats-table .col-village {
+    display: none;
+  }
+}

@@ -77,6 +77,22 @@ function AdminLayout() {
             </li>
             <li>
               <Link
+                to="/admin/attendance"
+                className={`nav-link ${location.pathname === "/admin/attendance" ? "active" : ""}`}
+              >
+                출석 체크
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/admin/attendance-stats"
+                className={`nav-link ${location.pathname === "/admin/attendance-stats" ? "active" : ""}`}
+              >
+                출석 통계
+              </Link>
+            </li>
+            <li>
+              <Link
                 to="/admin/inventory"
                 className={`nav-link ${location.pathname === "/admin/inventory" ? "active" : ""}`}
               >

@@ -14,6 +14,7 @@ import TopVisual from "../TopVisual";
 import BottomNav from "./BottomNav";
 import PrayerLead from "../PrayerLead";
 import LeaderList from "../reader";
+import Bulletin from "../Bulletin";
 
 export default function Main() {
   const [activeSection, setActiveSection] = useState("home");
@@ -36,6 +37,7 @@ export default function Main() {
       <Header />
       <main className="main_conts">
         <TopVisual />
+        <Bulletin />
         <WorshipOrder elementRef={sectionRefs.worship} />
         <PrayerLead />
         <WeeklySchedule elementRef={sectionRefs.calendar} />

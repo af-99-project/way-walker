@@ -67,6 +67,8 @@
       },
       "scripts": {
             "dev": "vite",
-            "build": "vite build"
+            "build": "vite build",
+            "emulators": "firebase emulators:start --only auth,firestore",
+            "test:rules": "node scripts/test-rules.mjs"
       }
 }

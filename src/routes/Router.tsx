@@ -9,6 +9,8 @@ import ReportsAdmin from "@/components/admin/ReportsAdmin"; // 리포트 관리 
 import AnalyticsAdmin from "@/components/admin/AnalyticsAdmin"; // 분석 관리 페이지
 import InventoryAdmin from "@/components/admin/InventoryAdmin"; // 재고 관리 페이지
 import CleaningAdmin from "@/components/admin/CleaningAdmin"; // 청소 관리 페이지
+import AttendanceAdmin from "@/components/admin/AttendanceAdmin"; // 출석 체크 페이지
+import AttendanceStatsAdmin from "@/components/admin/AttendanceStatsAdmin"; // 출석 통계 페이지
 import LogsAdmin from "@/components/admin/LogsAdmin"; // 로그 관리 페이지
 import RequireAuth from "@/routes/RequireAuth"; // 또는 경로가 다르면 아래 참고
 import LoginPage from "@/components/admin/LoginPage";
@@ -32,6 +34,8 @@ const Router = () => {
           <Route path="analytics" element={<AnalyticsAdmin />} />
           <Route path="inventory" element={<InventoryAdmin />} />
           <Route path="cleaning" element={<CleaningAdmin />} />
+          <Route path="attendance" element={<AttendanceAdmin />} />
+          <Route path="attendance-stats" element={<AttendanceStatsAdmin />} />
           <Route path="logs" element={<LogsAdmin />} />
         </Route>
       </Route>
