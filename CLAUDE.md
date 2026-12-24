@@ -15,11 +15,20 @@
 
 ```bash
 yarn            # 의존성 설치
-yarn dev        # 개발 서버
+yarn dev        # 개발 서버 (운영 Firestore 에 붙습니다)
 yarn build      # 프로덕션 빌드 -> dist/
+
+# 로컬 에뮬레이터 (운영 Firestore 를 건드리지 않음). Java 필요.
+yarn emulators  # 터미널 A — auth(9099) + firestore(8080)
+yarn seed       # 터미널 B — 에뮬레이터 초기화 + 테스트 데이터
+yarn dev:local  # 터미널 C — 에뮬레이터에 붙는 개발 서버
+yarn test:rules # firestore.rules 테스트 23개
 ```
 
-테스트·린트·타입체크 스크립트는 없습니다. `.eslintrc.json`과 `.prettierrc`가 있지만 eslint/prettier/typescript는 devDependencies에 없어 실행되지 않습니다(`node_modules/.bin`에 바이너리 없음). 변경 검증은 `yarn build`와 브라우저 확인이 전부입니다.
+린트·타입체크 스크립트는 없습니다. `.eslintrc.json`과 `.prettierrc`가 있지만 eslint/prettier/typescript는 devDependencies에 없어 실행되지 않습니다(`node_modules/.bin`에 바이너리 없음).
+
+유일한 자동 테스트는 `yarn test:rules`(보안 규칙)입니다. 나머지 변경 검증은
+`yarn build`와 브라우저 확인입니다.
 
 ## 반드시 알아야 할 함정
 
@@ -53,7 +62,30 @@ const colorMap = { blue: "bg-blue-100 text-blue-700" };  // ✅
 
 ### 4. 운영 Firestore에 바로 붙습니다
 
-로컬/개발용 분리 프로젝트가 없습니다. 관리자 화면 코드를 실행·테스트하면 실제 데이터가 수정·삭제됩니다. 쓰기 동작을 건드리는 작업은 특히 주의하세요.
+로컬/개발용 분리 프로젝트가 없습니다. `yarn dev` 로 띄우면 **운영 Firestore** 에 붙어서,
+관리자 화면을 실행·테스트하면 실제 데이터가 수정·삭제됩니다.
+
+쓰기를 건드리는 작업은 `yarn dev:local`(에뮬레이터)을 쓰세요. 공개 페이지도
+마찬가지입니다 — 로그인된 상태로 「이 이름으로 시작하기」를 누르면 운영
+`attendance_claims` 에 실제 문서가 생깁니다(실제로 한 번 겪었습니다).
+
+에뮬레이터에 붙었는지는 브라우저 콘솔의
+`[firbase] 에뮬레이터에 연결했습니다` 로 확인합니다. 이 로그가 없으면 운영입니다.
+
+### 5. `firestore.rules`는 저장소에만 있고, 적용은 따로 해야 함
+
+파일을 고쳐도 **운영에 자동 반영되지 않습니다.** Firebase 콘솔(Firestore > 규칙)에
+붙여넣고 게시하거나 `firebase deploy --only firestore:rules` 를 실행해야 합니다.
+콘솔 규칙 페이지 왼쪽에 버전 기록이 남아 롤백은 한 번에 됩니다.
+
+고친 뒤에는 반드시 `yarn test:rules` 를 돌리세요. 에뮬레이터가 실제로 허용/거부를
+확인해 줍니다. 과거에 **관리자 대리 체크가 막히는 버그**를 이 테스트가 잡았습니다.
+
+### 6. 익명 로그인을 쓰므로 `request.auth != null` 로 관리자를 판별하면 안 됨
+
+공개 페이지 방문자는 주보를 모으기 위해 익명으로 로그인됩니다. 규칙에서는 반드시
+`isAdmin()`(= `sign_in_provider == 'password'`)을 쓰세요. 같은 이유로
+`routes/RequireAuth.tsx` 가 `user.isAnonymous` 를 걸러 `/admin` 접근을 막습니다.
 
 ## 구조
 
@@ -70,8 +102,14 @@ src/
   components/admin/     관리자 화면 (*Admin.tsx, AdminLayout, LoginPage)
   components/ui/        shadcn/ui 생성 컴포넌트 — 직접 수정 지양
   hook/                 usePrayerTopics, useDnD
+  lib/attendance.ts     주보 모으기 공용 유틸 (일요일 날짜, 시간 창, 위치, 마을 명단)
   styles/               globals.css(토큰), custom.css(커스텀), Admin.css(관리자)
   types/                외부 라이브러리 d.ts
+
+firestore.rules         보안 규칙 원본. 적용은 콘솔/CLI 에서 따로 해야 반영됨
+firebase.json           에뮬레이터 포트 설정
+scripts/test-rules.mjs  보안 규칙 테스트 23개
+scripts/seed-emulator.mjs  에뮬레이터 초기화 + 테스트 데이터
 ```
 
 라우트:
@@ -172,9 +210,41 @@ ContactSection, Footer, BottomNav — 모두 토큰 기반입니다. `custom.css
 2. 스티치 HTML의 `<div>` 중첩을 그대로 따라가지 않고, 기존 JSX에 스타일만 입힘
 3. 한 섹션 끝낼 때마다 그 섹션이 쓰던 `custom.css` 규칙을 함께 삭제
 
+## 주보 모으기
+
+공개 페이지에서 본인이 직접 주보를 모으고, 관리자에서 통계를 봅니다.
+사용자에게 로그인 화면은 없습니다 — 이름을 한 번 고르면 기기에 기억됩니다.
+
+**모을 수 있는 조건** (전부 보안 규칙이 서버에서 판정)
+
+1. 그 주일의 열린 시간 안. 기본 14:00~16:00, `request.time` 기준이라 폰 시계를 바꿔도 소용없음
+2. 교회 GPS 사각형 안
+3. 익명 로그인 상태이고, 그 이름을 선점한 기기일 것
+
+**요일·시각을 규칙 안에서 계산하지 않습니다.** 미리 저장해 둔 두 타임스탬프와
+비교만 합니다. 규칙에 삼각함수가 없어 위치도 원이 아니라 사각형입니다.
+검증하기 어려운 산술을 규칙에 넣지 않는다는 방침입니다.
+
+| 화면 | 경로 |
+| --- | --- |
+| 공개 수집판 | `components/Bulletin.tsx` — 열린 시간에만 렌더됨 |
+| 관리자 체크 | `components/admin/AttendanceAdmin.tsx` — 연간/주간 시간 창, 위치 범위, 대리 체크, 기기 해제 |
+| 관리자 통계 | `components/admin/AttendanceStatsAdmin.tsx` |
+
+**운영 시 알아둘 것**
+
+- 연초에 관리자 「연간 설정」에서 그 해 주일을 한 번 열어야 합니다. 안 열면 전부 거부
+- 실내 GPS 오차로 실패하는 사람은 관리자가 대리 체크해 줍니다
+- 위치 범위(반경)는 관리자 화면에서 바꾸면 즉시 반영됩니다. 재배포 불필요
+- 기기를 바꾸면 선점이 남아 못 모읍니다 → 명단에서 「기기 해제」
+
 ## 데이터 (Firestore)
 
 컬렉션: `worship_info`(예배 순서), `calendarEvents`(일정), `team`(마을/팀), `member`(멤버), `ads`(광고/공지), `prayerTopics`, `prayerSchedule`, `standby`, `cleaning`, `live`(단일 문서 `live/current`).
+
+주보 모으기용: `attendance`(주일별 시간 창 + 하위 `members`), `attendance_claims`(이름 선점), `attendance_config/geo`(교회 위치 사각형).
+
+`prayer_requests`는 **이 저장소 코드가 쓰지 않습니다.** 2026년 2월 테스트 흔적으로 보이며, 규칙에서 관리자 전용으로 막아 뒀습니다.
 
 데이터 접근 패턴은 컴포넌트 안에서 `useEffect` → `getDocs` → `useState` 직접 호출입니다. 별도 API 레이어나 react-query 같은 캐싱 계층은 없습니다. 새 코드도 이 방식에 맞추세요.
 
@@ -206,6 +276,11 @@ VITE_NAVER_MAPS_KEY_ID
 
 ## 배포
 
-SPA 리라이트 설정이 Netlify(`public/_redirects`)와 Vercel(`vercel.json`) 양쪽에 있습니다. `index.html`의 OG URL은 `youthgeneration.netlify.app`을 가리킵니다. 실제 운영 호스트는 확인되지 않았으니 배포 관련 변경 전에 확인이 필요합니다.
+SPA 리라이트 설정이 Netlify(`public/_redirects`)와 Vercel(`vercel.json`) 양쪽에 있습니다.
 
-기본 브랜치는 `feat/init`입니다.
+운영 호스트는 **`youthgeneration.netlify.app`** 이고, **`dist` 브랜치에 푸시하면 배포**됩니다
+(2026-12-24 확인 — `dist` 에 푸시한 뒤 해당 주소에서 변경이 반영된 것을 봤습니다).
+
+기본 브랜치는 `feat/init`이지만 작업·배포는 `dist` 에서 이뤄지고 있습니다.
+
+보안 규칙(`firestore.rules`)은 이 배포에 포함되지 않습니다. 콘솔이나 CLI 로 따로 게시하세요.
